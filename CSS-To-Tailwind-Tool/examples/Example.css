@@ -1,0 +1,89 @@
+/* Example CSS file for testing the codemod tool */
+
+/* Fully convertible - will be transformed to Tailwind */
+.card {
+  display: flex;
+  padding: 16px;
+  gap: 8px;
+  background-color: white;
+  border-radius: 8px;
+}
+
+/* Fully convertible */
+.title {
+  font-size: 24px;
+  font-weight: 700;
+  color: black;
+  text-align: center;
+}
+
+/* Partially convertible - has pseudo-class, so ENTIRE rule stays in CSS */
+.button {
+  padding: 8px 16px;
+  background-color: black;
+}
+
+.button:hover {
+  background-color: #333;
+}
+
+/* Not convertible - pseudo-element */
+.banner::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Fully convertible - media query will become responsive classes */
+@media (min-width: 768px) {
+  .card {
+    padding: 24px;
+  }
+}
+
+/* Not convertible - complex selector */
+.card > .title {
+  margin-bottom: 16px;
+}
+
+/* Fully convertible */
+.container {
+  width: 100%;
+  margin: 0 auto;
+  max-width: 1024px;
+}
+
+/* Not convertible - animation */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease-in;
+}
+
+/* Fully convertible */
+.flex-row {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Not convertible - attribute selector */
+input[type="text"] {
+  padding: 8px;
+  border-radius: 4px;
+}
+
+/* Fully convertible */
+.spacing-demo {
+  margin-top: 32px;
+  margin-bottom: 24px;
+  padding-left: 16px;
+  padding-right: 16px;
+}
